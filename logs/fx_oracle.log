@@ -1,0 +1,4 @@
+2026-07-07 18:23:41 DEBUG   [cli] Args: Namespace(pair=None, timeframes=None, once=False, loop=False, interval=300, verbose=False, json=False, no_ai=False, list_providers=True, check=False)
+2026-07-07 18:23:41 DEBUG   [asyncio] Using selector: EpollSelector
+2026-07-07 18:23:47 DEBUG   [cli] Args: Namespace(pair=None, timeframes=None, once=False, loop=False, interval=300, verbose=False, json=False, no_ai=False, list_providers=False, check=True)
+2026-07-07 18:23:47 DEBUG   [asyncio] Using selector: EpollSelector

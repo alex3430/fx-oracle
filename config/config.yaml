@@ -1,0 +1,72 @@
+# =====================================================================
+# FX-Oracle Main Configuration
+# =====================================================================
+
+app:
+  name: "FX-Oracle"
+  version: "1.0.0"
+
+# Default currency pairs analyzed when none supplied on CLI
+default_pairs:
+  - EURUSD
+
+# Timeframes analyzed per run. Order matters (lowest -> highest).
+default_timeframes:
+  - M5
+  - M15
+  - H1
+  - H4
+  - D1
+
+# How many candles to request per timeframe.
+candles_per_timeframe: 200
+
+# Market data feed order (first available wins). Values: twelvedata, exchangerate, alphavantage
+feed_order:
+  - twelvedata
+  - exchangerate
+  - alphavantage
+
+# Cache TTL per timeframe in seconds
+cache_ttl:
+  M5:  60
+  M15: 120
+  H1:  300
+  H4:  600
+  D1:  3600
+
+# ---------------------------------------------------------------------
+# Ensemble voting thresholds
+# ---------------------------------------------------------------------
+ensemble:
+  min_successful_providers: 2
+  min_agreement_ratio: 0.6
+  min_final_confidence: 65.0
+  # Circuit-breaker: disable a provider after N consecutive failures
+  circuit_breaker_failures: 3
+  circuit_breaker_cooldown_seconds: 300
+
+# ---------------------------------------------------------------------
+# Risk model
+# ---------------------------------------------------------------------
+risk:
+  atr_entry_zone_fraction: 0.25   # entry zone half-width = fraction * ATR
+  atr_stop_multiplier: 1.0        # SL distance >= this * ATR
+  min_risk_reward: 1.5
+  # Structure-lookback in candles for support/resistance detection
+  structure_lookback: 60
+
+# ---------------------------------------------------------------------
+# Networking
+# ---------------------------------------------------------------------
+network:
+  http_timeout_seconds: 30
+  http_connect_timeout_seconds: 10
+  max_keepalive_connections: 10
+
+# ---------------------------------------------------------------------
+# UI options
+# ---------------------------------------------------------------------
+ui:
+  refresh_rate_hz: 4
+  show_disclaimer_footer: true

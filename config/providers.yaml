@@ -1,0 +1,64 @@
+# =====================================================================
+# FX-Oracle AI Providers Registry
+# =====================================================================
+# Adding, removing, or re-weighting providers here requires NO code
+# changes. The registry loader will only enable providers whose Python
+# module exists in fx_oracle/providers/ and whose api_key_env is set.
+# =====================================================================
+
+providers:
+
+  openrouter:
+    enabled: true
+    weight: 1.2
+    model: "meta-llama/llama-3.1-8b-instruct:free"
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    timeout_seconds: 30
+    max_retries: 2
+
+  gemini:
+    enabled: true
+    weight: 1.3
+    model: "gemini-1.5-flash-latest"
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    api_key_env: "GEMINI_API_KEY"
+    timeout_seconds: 30
+    max_retries: 2
+
+  groq:
+    enabled: true
+    weight: 1.2
+    model: "llama-3.1-8b-instant"
+    base_url: "https://api.groq.com/openai/v1"
+    api_key_env: "GROQ_API_KEY"
+    timeout_seconds: 25
+    max_retries: 2
+
+  huggingface:
+    enabled: true
+    weight: 0.9
+    model: "mistralai/Mistral-7B-Instruct-v0.3"
+    base_url: "https://api-inference.huggingface.co/models"
+    api_key_env: "HUGGINGFACE_API_KEY"
+    timeout_seconds: 45
+    max_retries: 2
+
+  cloudflare:
+    enabled: true
+    weight: 1.0
+    model: "@cf/meta/llama-3.1-8b-instruct"
+    base_url: "https://api.cloudflare.com/client/v4/accounts"
+    api_key_env: "CLOUDFLARE_API_KEY"
+    account_id_env: "CF_ACCOUNT_ID"
+    timeout_seconds: 30
+    max_retries: 2
+
+  aimlapi:
+    enabled: true
+    weight: 1.1
+    model: "gpt-4o-mini"
+    base_url: "https://api.aimlapi.com/v1"
+    api_key_env: "AIMLAPI_API_KEY"
+    timeout_seconds: 30
+    max_retries: 2
